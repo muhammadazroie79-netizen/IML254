@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body { 
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; 
+            font-family: sans-serif; /* Set font utama ke sans-serif */
+        } 
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #fbeee6;
+            color: #161d26; /* Ditukar ke gelap supaya nampak anak panah */
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .music-float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 80px; /* Jarakkan dari butang back-to-top supaya tak bertindih */
+            background-color: #fbeee6; 
+            color: #161d26; 
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-float-btn:hover, .back-to-top:hover {
+            transform: scale(1.1); /* Butang membesar sikit bila cursor lalu */
+        }
+
+        .banner {
+            width: 100%;
+            display: block;
+        }
+
+        .fullscreen-slideshow {
+            width: 100vw;
+            height: calc(100vw * (720 / 1920)); 
+            max-height: 720px;                  
+            position: relative;
+            overflow: hidden;
+            background-color: black;
+            margin: 0 auto;
+        }
+
+        .slides-wrapper {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s ease-in-out; 
+        }
+
+        .mySlides {
+            width: 100vw;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill; 
+            display: block;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            background-color: rgba(0,0,0,0.5);
+            border: none;
+            user-select: none;
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .next { right: 0; border-radius: 5px 0 0 5px; }
+        .prev { left: 0; border-radius: 0 5px 5px 0; }
+        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+
+        .nav-table, .sosmed-table {
+            font-family: sans-serif;
+            line-height: 1.6;
+        }
+
+        .sosmed-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; 
+            margin: 0 auto;       
+        }
+
+        .sosmed-table td {
+            padding: 20px;
+            text-align: center;  
+            vertical-align: middle; 
+        }
+
+        .sosmed-link {
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            color: #161d26;
+        }
+</style>
+</head>
+
+<body bgcolor="#f5dec1">
+
+    <div id="top"></div>
+
+    <audio id="bg-music" loop>
+        <source src="sound/track.mp3" type="audio/mpeg">
+        <source src="sound/track.wav" type="audio/wav">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button onclick="toggleMusic()" id="music-btn" class="music-float-btn">🎵</button>
+
+    <a href="#top" class="back-to-top">⬆️</a>
+
+<img src="images/index banner.png" class="banner">
+
+<table class="nav-table" border="0" width="100%" align="center" cellspacing="0" cellpadding="20">
+<tr bgcolor="#fbeee6" align="center" valign="middle">
+	<td><a href="index.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Home</a></td>
+	<td><a href="aboutme.html" style="color: #161d26; font-weight: bold; text-decoration: none;">About Me</a>	</td>
+	<td><a href="hobby.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Hobby</a></td>
+	<td><a href="education.html" style="color: #161d26; font-weight: bold; text-decoration: none;">	Education</a></td>
+	<td><a href="family.html" style="color: #161d26; font-weight: bold; text-decoration: none;">My Family</a>	</td>
+	<td><a href="gallery.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Gallery</a>	</td>
+	</tr>
+</table>
+
+    <div class="fullscreen-slideshow">
+      <div class="slides-wrapper" id="slidesWrapper">
+        
+        <div class="mySlides">
+          <img src="images/slide1.png">
+        </div>
+
+        <div class="mySlides">
+          <img src="images/slide2.png">
+        </div>
+
+      </div>
+
+      <button class="prev" onclick="plusSlides(-1)">&#10094;</button>
+      <button class="next" onclick="plusSlides(1)">&#10095;</button>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".mySlides");
+        const wrapper = document.getElementById("slidesWrapper");
+        let slideTimer;
+
+        wrapper.style.width = `${slides.length * 100}%`;
+
+        resetTimer();
+
+        function plusSlides(n) {
+            slideIndex += n;
+            if (slideIndex >= slides.length) { slideIndex = 0; }
+            if (slideIndex < 0) { slideIndex = slides.length - 1; }
+            updateSlidePosition();
+            resetTimer(); 
+        }
+
+        function autoShowSlides() {
+            slideIndex++;
+            if (slideIndex >= slides.length) { slideIndex = 0; }
+            updateSlidePosition();
+        }
+
+        function updateSlidePosition() {
+            wrapper.style.transform = `translateX(-${(slideIndex * 100) / slides.length}%)`;
+        }
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(autoShowSlides, 3000); 
+        }
+
+        // FUNGSI JAVASCRIPT UNTUK KAWAL AUDIO
+        function toggleMusic() {
+            var music = document.getElementById("bg-music");
+            var btn = document.getElementById("music-btn");
+            
+            if (music.paused) {
+                music.play();
+                btn.innerHTML = "⏸️"; 
+            } else {
+                music.pause();
+                btn.innerHTML = "🎵"; 
+            }
+        }
+    </script>
+
+<table border="0" class="sosmed-table" cellspacing="10" cellpadding="20">
+<tr align="center" valign="middle">
+	<td colspan="2"><a href="https://www.tiktok.com/@royiee79._?_r=1&_t=ZS-96AIBrLUti3" target="_blank" class="sosmed-link">TikTok</a></td>
+	<td colspan="2"><a href="https://www.instagram.com/mhdzriyy?igsh=MTdyazdwdzNsaTF3ZA%3D%3D&utm_source=qr" target="_blank" class="sosmed-link">Instagram</a></td>
+	<td colspan="2"><a href="https://wa.me/601117905137" target="_blank" class="sosmed-link">WhatsApp</a></td>
+	</tr>
+</table>
+
+<table border="0" width="100%" align="center" cellspacing="0" cellpadding="20" style="margin-top: 50px;">
+<tr align="center" valign="middle">
+    <td>
+        <p style="font-family: sans-serif; font-size: 14px; color: #161d26; margin: 0;">
+            © 2026 Azroie. All Rights Reserved.
+        </p>
+    </td>
+</tr>
+</table>
+
+</body>
+</html>

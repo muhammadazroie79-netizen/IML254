@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Education</title>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body { 
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; 
+            font-family: sans-serif; /* Set font utama ke sans-serif */
+        } 
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #fbeee6; /* Ditukar ke warna cream sepadan dengan menu */
+            color: #161d26; /* Warna teks gelap supaya nampak anak panah */
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .music-float-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 80px; /* Jarakkan dari butang back-to-top supaya tak bertindih */
+            background-color: #fbeee6; /* Guna warna menu asal */
+            color: #161d26; /* Guna warna teks asal */
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 999;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-float-btn:hover, .back-to-top:hover {
+            transform: scale(1.1); /* Butang membesar sikit bila cursor lalu */
+        }
+
+        .banner {
+            width: 100%;
+            display: block;
+        }
+
+        .nav-table, .education-table, .main-story-layout {
+            font-family: sans-serif;
+            line-height: 1.6;
+        }
+
+        .education-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed; 
+        }
+
+        .education-table td {
+            padding: 15px;
+            vertical-align: middle;
+            width: 33.33%; 
+        }
+
+        .education-table img {
+            max-width: 100%; 
+            height: auto;
+            display: inline-block;
+            border-radius: 8px;
+        }
+
+        .main-story-layout img {
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .sub-section {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        
+        .grid-images img {
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body bgcolor="#f5dec1">
+
+    <div id="top"></div>
+
+    <audio id="bg-music" loop>
+        <source src="sound/track.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button onclick="toggleMusic()" id="music-btn" class="music-float-btn">🎵</button>
+
+    <a href="#top" class="back-to-top">⬆️</a>
+
+<img src="images/education banner.png" class="banner">
+
+<table class="nav-table" border="0" width="100%" align="center" cellspacing="0" cellpadding="20">
+<tr bgcolor="#fbeee6" align="center" valign="middle">
+	<td><a href="index.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Home</a></td>
+	<td><a href="aboutme.html" style="color: #161d26; font-weight: bold; text-decoration: none;">About Me</a>	</td>
+	<td><a href="hobby.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Hobby</a></td>
+	<td><a href="education.html" style="color: #161d26; font-weight: bold; text-decoration: none;">	Education</a></td>
+	<td><a href="family.html" style="color: #161d26; font-weight: bold; text-decoration: none;">My Family</a>	</td>
+	<td><a href="gallery.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Gallery</a>	</td>
+</tr>
+</table>
+
+<table class="education-table" border="0" cellspacing="0" cellpadding="10">
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td></td>
+	<td rowspan="2"><a href="https://kedah.uitm.edu.my/" target="_blank"><img src="images/uitm kedah.png"></a></td>
+	<td></td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td rowspan="2"><a href="https://www.instagram.com/smkakualalipisofficial/" target="_blank"><img src="images/semkal.png"></a></td>
+        <td rowspan="2"><a href="https://ms.wikipedia.org/wiki/Sekolah_Kebangsaan_Bandar_Tasik_Kesuma" target="_blank"><img src="images/skbtk.png"></a></td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td><a href="#cerita-uitm" style="color: black; font-weight: bold; text-decoration: none;">UiTM Kedah</a>	</td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td><a href="#cerita-semkal" style="color: black; font-weight: bold; text-decoration: none;">SMK Agama Kuala Lipis</a></td>
+	<td></td>
+	<td style="font-weight: bold;">SK Bandar Tasik Kesuma</td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td rowspan="2"><a href="https://ms.wikipedia.org/wiki/Sekolah_Kebangsaan_Danau_Kota" target="_blank"><img src="images/skdk.png"></a></td>
+	<td></td>
+	<td rowspan="2"><img src="images/maiwp.png"></td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td></td>
+</tr>
+<tr bgcolor="#f5dec1" align="center" valign="middle">
+	<td style="font-weight: bold;">SK Danau Kota</td>
+	<td></td>
+	<td style="font-weight: bold;">Tadika Usamah bin Zaid</td>
+</tr>
+</table>
+
+<br><br><br>
+
+<table class="main-story-layout" border="0" width="100%" align="center" cellspacing="5" cellpadding="10" style="border-collapse: collapse;">
+<tr>
+	<td style="text-align: left; vertical-align: top; padding: 30px;">
+            
+	<div id="cerita-uitm"></div>
+	<h1 style="color: #161d26; border-bottom: 2px solid #fbeee6; padding-bottom: 5px;">UiTM Kedah</h1>
+            
+	<p style="text-align: justify; color: #161d26;">
+	To be honest, most of this website revolves around UiTM, but I still want to share my story. Frankly speaking, UiTM wasn’t my top choice for further studies. It was actually my fifth choice in UPU, and somehow, I unexpectedly ended up getting into UiTM. But no matter what, I’m still grateful because why? Because I gained all sorts of experiences that I probably couldn't get at any other university.
+	</p>
+	<p style="text-align: justify; margin-bottom: 30px; color: #161d26;">
+	It all started the moment I entered UiTM—my main target was to join the Student Representative Council (MPP). To make that dream a reality, I joined various activities within the university. The very first program I joined was the Festival Gema Alam Melayu (FGAM). This program really opened my eyes to the actual reality of management. Before this, I realized I hadn't been managing programs the right way. From there, I knew there was still so much I needed to learn to achieve my dream.
+	</p>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" valign="top" style="padding-right: 20px; text-align: justify; color: #161d26;">
+	After that program, I started joining clubs in UiTM as a committee member (AJK) or Exco. Maybe I was too greedy in chasing experience, but I took on 6 positions at the same time. Among my roles back then were SMPP for Welfare and Spirituality, Vice President of the PEERS club, Secretary of the Environmental Exco for the BRISK Club (Kelab Bridged Sukarelawan Muda), Spiritual Exco for the ACSA Club, and Academic and Welfare Exco for the IMAN Club. Quite a lot, right?
+	</td>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px; padding: 15px;">
+<table class="grid-images" border="0" width="100%" cellspacing="5" cellpadding="0">
+<tr>
+	<td><img src="images/fgam.jpeg" width="100%"></td>
+	<td><img src="images/peers.jpeg" width="100%"></td>
+	<td><img src="images/acsav1.jpeg" width="100%"></td>
+	<td><img src="images/run.jpeg" width="100%"></td>
+</tr>
+<tr>
+	<td><img src="images/pmds.jpeg" width="100%"></td>
+	<td><img src="images/smpp.jpeg" width="100%"></td>
+	<td><img src="images/smppkebajikan.jpeg" width="100%"></td>
+	<td><img src="images/rdnw.jpeg" width="100%"></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px;">
+	<img src="images/kkts.jpeg" style="width: 85%;">
+	</td>
+	<td width="50%" valign="top" style="padding-left: 20px; text-align: justify; color: #161d26;">
+	Fast forward, after a year of gaining experience, I was selected to join the Kem Kepimpinan Tunas Satria, a camp held to train future MPP candidates. I swear I was so happy to join because my chances of becoming an MPP were getting brighter. The best part was, I met so many new friends, and they were from various UiTM campuses all over Malaysia. From that day, we are still connected with each other by WhatsApp. Some of us had met again trough UiTM's program for MPP's, and some of us are still not. But I believe one day we can meet each other again.
+	</td>
+</tr>
+</table>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" valign="top" style="padding-right: 20px; text-align: justify; color: #161d26;">
+	That 3-day, 2-night camp really left an impact on me because it opened my eyes once again to the hidden realities behind the title "MPP". But it's okay, let's set that aside for now. Long story short, after we returned, we started planning our strategy for the election. During the election, so many things happened—some expected, some completely unexpected—and in the end, I lost the election with 279 total votes.
+	</td>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px;">
+	<img src="images/rapat umumv2.jpeg" style="width: 85%;">
+	</td>
+</tr>
+</table>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px;">
+	<img src="images/acsav2.jpeg" style="width: 85%;">
+	</td>
+	<td width="50%" valign="top" style="padding-left: 20px; text-align: justify; color: #161d26;">
+	God's blessings are vast. Alhamdulillah, even though I lost and almost lost everything during semester 3, God brought something more meaningful into my life. I lost all my previous positions, but I gained new ones in a much better environment, and I learned who my true friends and enemies were. Now, I am here holding 2 positions: Vice Secretary of the ACSA Club and Activity and Program Exco for the GPS Club.
+	</td>
+</tr>
+</table>
+
+<br><br>
+	<div id="cerita-semkal"></div>
+	<h1 style="color: #161d26; border-bottom: 2px solid #fbeee6; padding-bottom: 5px; padding-top: 20px;">SMK Agama Kuala Lipis (SeMKAL)</h1>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" valign="top" style="padding-right: 20px; text-align: justify; color: #161d26;">
+	If you want to understand the UiTM section better, you really need to read this one. SeMKAL is kind of an origin story, pretty similar to how things went with UiTM. I didn’t even want to go there at first because I preferred a regular daily school that was close to my house. But who would have thought that entering SeMKAL would completely change my entire life? <br><br>
+	When I first started, I was an extremely quiet person, very pampered, and I couldn't handle confrontation or people bothering me at all. Because of that personality, I didn't have many friends in the beginning.
+	</td>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px;">
+	<img src="images/f1semkal.jpeg" style="width: 85%;">
+	</td>
+</tr>
+</table>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="50%" align="center" valign="middle" bgcolor="#fbeee6" style="border-radius: 8px;">
+	<img src="images/boys2.jpeg" style="width: 85%;">
+	</td>
+	<td width="50%" valign="top" style="padding-left: 20px; text-align: justify; color: #161d26;">
+	Long story short, my life started to change when COVID-19 hit Malaysia. Online classes started back then, so I didn't really have to socialize with people much. After the lockdown (PKP) ended, the school placed our entire class in one room and our whole batch on the same floor. From that point on, I began socializing with others, started making friends, and became much braver in putting myself out there.
+<br><br>
+Fast forward to Form 4, I started hanging out at the counseling room because there was a new counselor who was trustworthy and really great to chat with. Indirectly, my name was put forward as a candidate for Head Prefect for the following year. And ever since then, I set a target for myself to join the MPP once I entered university.
+	</td>
+</tr>
+</table>
+
+<table class="sub-section" border="0" cellpadding="10">
+<tr>
+	<td width="100%" valign="top" style="text-align: justify; color: #161d26;" colspan="2">
+	During Form 5, I was chosen to handle a program as a Facility Committee Member (AJK) and a Form 1 Facilitator. This was the first ever program I joined in my life, and it’s the exact reason why I wanted to keep joining more programs. And it was during my time at SeMKAL that I crossed paths with her, the one who completely transformed my life for the better and shaped me into the person I am today.
+	
+	<p align="center" style="font-family: sans-serif; font-size: 16px; color: #161d26; margin-top: 30px; font-style: italic;">
+	    The question is, who is <br>
+	    <a href="arissa.html" style="font-weight: bold; color: #b85042; font-size: 22px; text-decoration: none; display: inline-block; margin-top: 10px;">HER?</a>
+	</p>
+	</td>
+</tr>
+</table>
+	</td>
+</tr>
+</table>
+
+<script>
+    function toggleMusic() {
+        var music = document.getElementById("bg-music");
+        var btn = document.getElementById("music-btn");
+        
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "⏸️"; 
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵"; 
+        }
+    }
+</script>
+<table border="0" width="100%" align="center" cellspacing="0" cellpadding="20" style="margin-top: 50px;">
+<tr align="center" valign="middle">
+    <td>
+        <p style="font-family: sans-serif; font-size: 14px; color: #161d26; margin: 0;">
+            © 2026 Azroie. All Rights Reserved.
+        </p>
+    </td>
+</tr>
+</table>
+</body>
+</html>

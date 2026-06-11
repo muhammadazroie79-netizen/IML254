@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Family</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body bgcolor="#f5dec1">
+
+    <div id="top"></div>
+
+    <audio id="bg-music" loop>
+        <source src="sound/family.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button onclick="toggleMusic()" id="music-btn" class="music-float-btn">🎵</button>
+
+    <a href="#top" class="back-to-top">⬆️</a>
+
+<img src="images/family banner.png" class="banner">
+
+<table class="nav-table" border="0" width="100%" align="center" cellspacing="0" cellpadding="20">
+<tr bgcolor="#fbeee6" align="center" valign="middle">
+	<td><a href="index.html" style="color: #161d26; font-weight: bold; text-decoration:none;">Home</a></td>
+        <td><a href="aboutme.html" style="color: #161d26; font-weight: bold; text-decoration: none;">About Me</a></td>
+        <td><a href="hobby.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Hobby</a></td>
+        <td><a href="education.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Education</a></td>
+        <td><a href="family.html" style="color: #161d26; font-weight: bold; text-decoration: none;">My Family</a></td>
+        <td><a href="gallery.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Gallery</a></td>
+</tr>
+</table>
+
+<table class="family-main-img" border="0" align="center" cellspacing="0" cellpadding="20">
+<tr align="center" valign="middle">
+        <td>
+	<img src="images/gmbar family.png" style="max-width: 60%; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px;">
+	</td>
+</tr>
+</table>
+
+<table class="main-story-layout" border="1" width="100%" align="center" cellspacing="5" cellpadding="10" style="border-collapse: collapse;">
+<tr>
+	<td style="text-align: left; vertical-align: top; padding: 30px; text-align: justify; color: #161d26;">
+            
+	So, this is my family. Five of us living under one roof. Let me introduce everyone to you guys. 
+<br><br>
+            
+	<b>First up, my dad.</b> His full name is Shamsul Bahri bin Mohamad, and he’s 53 this year (2026). Right now, he’s working as a private driver for AZRB (Ahmad Zaki Resources Berhad). He used to be in the army—6th Battalion Royal Ranger Regiment (RAMD). To be honest, I’m not sure what his final rank was before he retired. I don't have much else to say about him because, well, I’m just not sure what to share! 
+<br><br>
+            
+	<b>Next, my mom.</b> Her name is Zubaidah binti Bakar, and she’s 46 (2026). She’s a full-time housewife, but she does take sewing commissions on the side—which basically explains how I came to be naturally. 
+<br><br>
+            
+	<b>Then there’s my older sister.</b> This part might be a bit long, but bear with me. Her name is Nur Athoullah binti Shamsul Bahri. She’s 22 (2026) and currently doing her degree at UKM (Kuala Lumpur campus). I wouldn't say we’re super close, but compared to the rest of the family, I’m definitely closest to her. 
+<br><br>
+	She helps me out a lot with my work, explains things I don't get, and guides me through stuff. Since she’s my big sis and has already "reviewed" all the schools she attended, I basically had no choice but to follow in her footsteps and go to the same ones. So yeah, that’s how it is. 
+<br><br>
+            
+            <b>Last but not least, my younger brother.</b> His name is Muhammad Arfan bin Shamsul Bahri, and he’s 11 (2026). He goes to SRA Integrasi Pekan Beranang. I don’t really know what else to say about him, so I’ll leave it at that. 
+            <br><br>
+            
+	<p style="text-align: center; font-weight: bold; color: #161d26; margin-top: 20px;">And that’s my family!</p>
+            
+	</td>
+</tr>
+</table>
+
+<script>
+    function toggleMusic() {
+        var music = document.getElementById("bg-music");
+        var btn = document.getElementById("music-btn");
+        
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "⏸️"; 
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵"; 
+        }
+    }
+</script>
+<table border="0" width="100%" align="center" cellspacing="0" cellpadding="20" style="margin-top: 50px;">
+<tr align="center" valign="middle">
+    <td>
+        <p style="font-family: sans-serif; font-size: 14px; color: #161d26; margin: 0;">
+            © 2026 Azroie. All Rights Reserved.
+        </p>
+    </td>
+</tr>
+</table>
+</body>
+</html>

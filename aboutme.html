@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About me</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body bgcolor="#f5dec1">
+
+    <div id="top"></div>
+
+    <audio id="bg-music" loop>
+        <source src="sound/track.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button onclick="toggleMusic()" id="music-btn" class="music-float-btn">🎵</button>
+
+    <a href="#top" class="back-to-top">⬆️</a>
+
+    <img src="images/aboutme banner.png" class="banner">
+
+<table class="nav-table" border="0" width="100%" align="center" cellspacing="0" cellpadding="20">
+<tr bgcolor="#fbeee6" align="center" valign="middle">
+	<td><a href="index.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Home</a></td>
+	<td><a href="aboutme.html" style="color: #161d26; font-weight: bold; text-decoration: none;">About Me</a>	</td>
+ 	<td><a href="hobby.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Hobby</a></td>
+	<td><a href="education.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Education</a></td>
+	<td><a href="family.html" style="color: #161d26; font-weight: bold; text-decoration: none;">My Family</a>	</td>
+	<td><a href="gallery.html" style="color: #161d26; font-weight: bold; text-decoration: none;">Gallery</a>	</td>
+</tr>
+</table>
+
+<br>
+
+<table class="content-table" border="0" width="90%" align="center" cellspacing="0" cellpadding="20">
+<tr>
+	<td colspan="2" align="center" style="padding-top: 40px; padding-bottom: 20px;">
+		<video controls>
+			<source src="videos/shortfilm.mp4" type="video/mp4">
+			Your browser does not support the video tag.
+		</video>
+	</td>
+</tr>
+<tr valign="top">
+	<td align="center" width="30%" style="padding-top: 10px;">
+		<img src="images/self2.jpeg" style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); max-width: 100%; height: auto; border-radius: 8px;">
+	</td>
+	
+	<td valign="top" style="padding-left: 20px; color: #161d26;">
+		<h2 style="color: #161d26; border-bottom: 2px solid #fbeee6; padding-bottom: 5px; margin-top: 0;">BIODATA</h2>
+		<ul>
+			<li><b>Name:</b> Muhammad Azroie bin Shamsul Bahri</li>
+			<li><b>Date of Birth:</b> 7th September 2006</li>
+			<li style="text-align: justify; padding-top: 10px; line-height: 1.7;">
+			Born in 2006, the second child of three (3) siblings. A full-time student of Diploma in Library Informatics at UiTM Kedah branch. He had survived 3 full semesters with almost flying colors results. Currently trying to survive semester 4 so that he can secure GOT (grad on time). Met a lot of people from being a classmate and joining various programs. Has various hidden talents that are still hidden and do not know when to come out. Someone who likes to try various things, has participated in various activities inside and outside the educational institution. Despite having shortcomings in learning something, he is still able to maintain a CGPA of 3.00 and above.
+			</li>
+		</ul>
+	</td>
+</tr>
+
+</table>
+
+<br>
+
+<script>
+    function toggleMusic() {
+        var music = document.getElementById("bg-music");
+        var btn = document.getElementById("music-btn");
+        
+        if (music.paused) {
+            music.play();
+            btn.innerHTML = "⏸️"; 
+        } else {
+            music.pause();
+            btn.innerHTML = "🎵"; 
+        }
+    }
+</script>
+<table border="0" width="100%" align="center" cellspacing="0" cellpadding="20" style="margin-top: 50px;">
+<tr align="center" valign="middle">
+    <td>
+        <p style="font-family: sans-serif; font-size: 14px; color: #161d26; margin: 0;">
+            © 2026 Azroie. All Rights Reserved.
+        </p>
+    </td>
+</tr>
+</table>
+</body>
+</html>
